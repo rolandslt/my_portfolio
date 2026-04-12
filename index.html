@@ -1,292 +1,546 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lulando Roland | Junior Security Analyst</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .mono { font-family: 'Fira Code', monospace; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roland Lulando | Cybersecurity Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream: #faf8f5; --white: #ffffff;
+      --warm-50: #f5f0eb; --warm-100: #ede5db; --warm-200: #d9cdc0;
+      --brown: #6b4f3a; --brown-mid: #8b6650; --brown-light: #c4a882; --brown-bg: #e8ddd3;
+      --text: #1a1a1a; --text-muted: #6b6b6b; --text-light: #9a9a9a;
+      --border: #e8e2da;
+      --font-serif: 'Lora', serif; --font-sans: 'Inter', sans-serif; --font-mono: 'Fira Code', monospace;
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06); --shadow-hover: 0 6px 24px rgba(0,0,0,0.1);
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); background: var(--cream); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; } .d5 { transition-delay: 0.5s; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,248,245,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); height: 62px;
+      display: flex; align-items: center; padding: 0 3rem;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-mono); font-size: 13px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo span { color: var(--brown); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--brown); color: var(--white); font-size: 13px; font-weight: 600; padding: 9px 20px; border-radius: 6px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--brown-mid); }
+
+    .pill-label { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); background: var(--warm-100); border: 1px solid var(--warm-200); padding: 5px 14px; border-radius: 100px; margin-bottom: 1.25rem; }
+
+    section { padding: 5rem 3rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-heading { font-family: var(--font-serif); font-size: clamp(1.8rem, 2.5vw, 2.5rem); font-weight: 700; color: var(--text); margin-bottom: 2.5rem; line-height: 1.2; }
+
+    /* HERO */
+    #home { padding: 0; }
+    .hero-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 400px; min-height: 100vh; align-items: center; padding: 0 3rem; gap: 4rem; }
+    .hero-left { padding: 7rem 0 5rem; }
+    .hero-available { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--brown); background: var(--warm-50); border: 1px solid var(--warm-200); padding: 5px 14px; border-radius: 100px; margin-bottom: 2rem; }
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brown-light); animation: breathe 2.5s ease-in-out infinite; }
+    @keyframes breathe { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 4.5vw, 4.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -1px; color: var(--text); margin-bottom: 1rem; }
+    .hero h1 em { font-style: italic; color: var(--brown); }
+    .hero-role { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero-bio { font-size: 15px; color: var(--text-muted); line-height: 1.85; max-width: 520px; margin-bottom: 2.5rem; }
+    .hero-bio strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-dark { background: var(--text); color: var(--white); font-size: 14px; font-weight: 600; padding: 11px 24px; border-radius: 7px; text-decoration: none; transition: all 0.2s; }
+    .btn-dark:hover { background: #2d2d2d; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .btn-outline { background: transparent; color: var(--text); font-size: 14px; font-weight: 500; padding: 11px 24px; border-radius: 7px; text-decoration: none; border: 1px solid var(--warm-200); transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--brown-light); background: var(--warm-50); }
+    .hero-right { align-self: stretch; position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 90vh; max-height: 720px; object-fit: cover; object-position: top center; display: block; }
+    .hero-placeholder { width: 100%; height: 90vh; max-height: 720px; background: var(--warm-100); display: flex; align-items: center; justify-content: center; color: var(--text-light); font-family: var(--font-mono); font-size: 12px; }
+
+    /* SKILLS STRIP */
+    .skills-strip { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2.5rem 3rem; }
+    .skills-inner { max-width: 1200px; margin: 0 auto; }
+    .skills-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); margin-bottom: 1.25rem; }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stag { font-family: var(--font-mono); font-size: 11px; padding: 5px 13px; border-radius: 5px; border: 1px solid var(--border); background: var(--cream); color: var(--text-muted); cursor: default; transition: all 0.2s; }
+    .stag:hover { border-color: var(--brown-light); color: var(--brown); background: var(--warm-50); }
+    .stag.warm { background: var(--warm-50); border-color: var(--warm-200); color: var(--brown-mid); }
+
+    /* SERVICES */
+    #services { background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2.5rem; }
+    .service-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .service-icon { width: 44px; height: 44px; border-radius: 8px; background: var(--brown-bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .service-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    /* SKILL CARDS */
+    #skills-sec { background: var(--cream); }
+    .skill-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+    .skill-card { background: var(--warm-50); border: 1px solid var(--warm-200); border-radius: var(--radius); padding: 1.75rem; transition: box-shadow 0.25s; }
+    .skill-card:hover { box-shadow: var(--shadow-hover); }
+    .sk-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+    .sk-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+    .sk-list { list-style: none; }
+    .sk-list li { font-size: 13px; color: var(--text-muted); padding: 3px 0 3px 14px; position: relative; line-height: 1.5; }
+    .sk-list li::before { content: '•'; position: absolute; left: 0; color: var(--brown-light); }
+    .skills-note { margin-top: 2rem; font-size: 15px; color: var(--text-muted); max-width: 700px; line-height: 1.8; }
+
+    /* CERTS */
+    #certs { background: var(--white); }
+    .certs-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; max-width: 560px; line-height: 1.75; }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .cert-card { background: var(--cream); border: 1px solid var(--warm-200); border-radius: var(--radius); padding: 1.4rem; display: flex; gap: 1rem; align-items: flex-start; text-decoration: none; color: inherit; transition: all 0.25s; position: relative; overflow: hidden; }
+    .cert-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--brown-light); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s; }
+    .cert-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .cert-card:hover::before { transform: scaleY(1); }
+    .cert-icon-box { width: 40px; height: 40px; border-radius: 8px; background: var(--brown-bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .cert-badge { position: absolute; top: 1rem; right: 1rem; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--brown); background: var(--brown-bg); padding: 3px 8px; border-radius: 4px; }
+    .cert-cat { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brown-mid); margin-bottom: 3px; }
+    .cert-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.3; }
+    .cert-org { font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+    .cert-view { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--brown); font-weight: 600; }
+
+    /* LABS */
+    #labs { background: var(--cream); }
+    .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+    .lab-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; transition: all 0.25s; }
+    .lab-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--warm-200); }
+    .lab-cat { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); margin-bottom: 0.75rem; }
+    .lab-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; line-height: 1.3; }
+    .lab-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+    .lab-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lab-tag { font-family: var(--font-mono); font-size: 10px; padding: 3px 9px; border-radius: 4px; background: var(--warm-50); border: 1px solid var(--warm-200); color: var(--text-muted); }
+    .btn-brown { display: inline-block; background: var(--brown); color: var(--white); font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 7px; text-decoration: none; transition: all 0.2s; }
+    .btn-brown:hover { background: var(--brown-mid); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+
+    /* APART */
+    #apart { background: var(--white); }
+    .apart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .apart-card { border-left: 3px solid var(--brown-light); padding: 1.25rem 1.5rem; transition: background 0.2s; }
+    .apart-card:hover { background: var(--warm-50); }
+    .apart-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .apart-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+    .apart-note { font-size: 15px; color: var(--text-muted); line-height: 1.8; max-width: 700px; }
+
+    /* QUOTE */
+    .quote-sec { background: var(--warm-50); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 3rem; text-align: center; }
+    .quote-text { font-family: var(--font-serif); font-size: clamp(1rem, 1.8vw, 1.3rem); font-style: italic; color: var(--text-muted); max-width: 600px; margin: 0 auto 1rem; line-height: 1.9; }
+    .quote-ref { font-family: var(--font-mono); font-size: 10px; color: var(--brown-light); letter-spacing: 3px; text-transform: uppercase; }
+
+    /* CONTACT */
+    #contact { padding: 0; background: var(--white); }
+    .contact-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 400px; min-height: 60vh; }
+    .contact-left { padding: 5rem 4rem 5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+    .contact-left h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+    .contact-left p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; max-width: 440px; }
+    .contact-card { background: var(--warm-50); border: 1px solid var(--warm-200); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin-bottom: 0.75rem; }
+    .contact-card-label { font-size: 11px; font-weight: 700; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-card-val { font-size: 14px; color: var(--text-muted); }
+    .contact-card-val a { color: var(--brown); text-decoration: none; }
+    .contact-card-val a:hover { text-decoration: underline; }
+    .contact-right { position: relative; overflow: hidden; }
+    .contact-right img { width: 100%; height: 100%; object-fit: cover; object-position: top; min-height: 500px; display: block; }
+    .contact-placeholder { width: 100%; min-height: 500px; background: var(--warm-100); display: flex; align-items: center; justify-content: center; color: var(--text-light); font-family: var(--font-mono); font-size: 12px; }
+
+    footer { padding: 2.5rem 3rem; border-top: 1px solid var(--border); background: var(--cream); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--text); }
+    .footer-role { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 12px; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--brown); }
+    .footer-copy { max-width: 1200px; margin: 1.5rem auto 0; text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 1.5rem; }
+
+    @media (max-width: 900px) {
+      .hero-wrap { grid-template-columns: 1fr; padding: 0 1.5rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-left { padding: 4rem 1.5rem; }
+      .hero-right, .contact-right { display: none; }
+      .hero-left { padding: 7rem 0 4rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      nav { padding: 0 1.5rem; }
+      .skills-strip, .quote-sec { padding: 2.5rem 1.5rem; }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-200">
+<body>
 
-    <nav class="fixed w-full z-50 bg-slate-950/90 backdrop-blur-sm border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="text-emerald-500 font-bold text-xl mono tracking-tighter">ROLAND@LULANDO</div>
-            <ul class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
-                <li><a href="#home" class="hover:text-emerald-400 transition">Home</a></li>
-                <li><a href="#path" class="hover:text-emerald-400 transition">Learning Path</a></li>
-                <li><a href="#projects" class="hover:text-emerald-400 transition">Labs</a></li>
-            </ul>
-            <a href="mailto:lulangoroland46@gmail.com" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-full text-sm font-bold transition">Message Me</a>
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">ROLAND<span>@</span>LULANDO</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills-sec">Skills</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#labs">Labs</a></li>
+    </ul>
+    <a href="mailto:lulangoroland46@gmail.com" class="nav-cta">Message Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-available reveal"><div class="hero-dot"></div>Available for hire</div>
+      <h1 class="reveal d1">Hi, I am<br><em>Roland Lulando</em></h1>
+      <p class="hero-role reveal d2">Cybersecurity Analyst · SOC · Penetration Testing</p>
+      <p class="hero-bio reveal d2">
+        After earning my <strong>BSc in Electrical & Control Engineering</strong>, I followed my passion into cybersecurity — backed by <strong>Google/Coursera</strong>, <strong>ALX Africa</strong>, and <strong>CISCO</strong> certifications.<br><br>
+        I bring accuracy, analytical thinking, and a threat-hunting mindset to every engagement I take on.
+      </p>
+      <div class="hero-actions reveal d3">
+        <a href="https://github.com/rolandslt/" target="_blank" class="btn-dark">View GitHub</a>
+        <a href="https://www.linkedin.com/in/roland-lulando-00a54b265" target="_blank" class="btn-outline">LinkedIn</a>
+        <a href="https://docs.google.com/document/d/14CN1LJ_41JRMAzVLqeRWHSWAFcs0Xrn85imBNqndEu4/edit?usp=sharing" target="_blank" class="btn-outline">Resume / CV</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="./image/dp.jpeg" alt="Roland Lulando" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hero-placeholder" style="display:none;">Profile photo</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS STRIP -->
+<div class="skills-strip">
+  <div class="skills-inner">
+    <p class="skills-label reveal">Technical Toolbelt</p>
+    <div class="skills-tags reveal d1">
+      <span class="stag warm">Splunk</span><span class="stag warm">Microsoft Sentinel</span>
+      <span class="stag warm">ELK Stack</span><span class="stag warm">IBM QRadar</span>
+      <span class="stag warm">NIST CSF</span><span class="stag warm">ISO 27001</span>
+      <span class="stag warm">MITRE ATT&CK</span>
+      <span class="stag">Metasploit</span><span class="stag">Burp Suite</span>
+      <span class="stag">Nmap</span><span class="stag">OWASP ZAP</span>
+      <span class="stag">Wireshark</span><span class="stag">Suricata</span>
+      <span class="stag">TCPdump</span><span class="stag">Python</span>
+      <span class="stag">Linux CLI</span><span class="stag">Google SecOps</span><span class="stag">VirusTotal</span>
+    </div>
+  </div>
+</div>
+
+<!-- CORE SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal"><span class="pill-label">Core Services</span></div>
+    <h2 class="section-heading reveal">How I Protect Your Systems</h2>
+    <div class="services-grid">
+      <div class="service-item reveal d1">
+        <div class="service-icon">🛡</div>
+        <div><div class="service-title">Threat Detection & SIEM</div><p class="service-desc">Monitor and analyse security events using Splunk, Sentinel, ELK, and QRadar to detect incidents before they escalate.</p></div>
+      </div>
+      <div class="service-item reveal d2">
+        <div class="service-icon">🔍</div>
+        <div><div class="service-title">Vulnerability Assessment</div><p class="service-desc">Identify and document attack surfaces on live systems — delivering structured remediation reports aligned with industry standards.</p></div>
+      </div>
+      <div class="service-item reveal d3">
+        <div class="service-icon">🔐</div>
+        <div><div class="service-title">Penetration Testing</div><p class="service-desc">Offensive security exercises using Metasploit, Burp Suite, and Nmap — covering network, web application, and API vectors.</p></div>
+      </div>
+      <div class="service-item reveal d4">
+        <div class="service-icon">📋</div>
+        <div><div class="service-title">Security Auditing</div><p class="service-desc">Apply NIST CSF and ISO 27001 to assess risk posture, compliance gaps, and governance with risk-ranked findings.</p></div>
+      </div>
+      <div class="service-item reveal d2">
+        <div class="service-icon">🚨</div>
+        <div><div class="service-title">Incident Response</div><p class="service-desc">Triage, contain, and recover from security incidents — log analysis, endpoint monitoring, phishing and malware investigation.</p></div>
+      </div>
+      <div class="service-item reveal d3">
+        <div class="service-icon">⚙️</div>
+        <div><div class="service-title">Secure API Development</div><p class="service-desc">Build production-grade secure APIs with Django REST Framework — JWT auth, bcrypt hashing, and role-based access controls.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS CARDS -->
+<section id="skills-sec">
+  <div class="section-inner">
+    <div class="reveal"><span class="pill-label">Core Administrative Skills</span></div>
+    <h2 class="section-heading reveal">Professional Skills & Competencies</h2>
+    <div class="skill-cards-grid">
+      <div class="skill-card reveal d1">
+        <div class="sk-icon">🎯</div>
+        <div class="sk-title">SIEM & Monitoring</div>
+        <ul class="sk-list">
+          <li>Splunk & Microsoft Sentinel</li>
+          <li>ELK Stack</li>
+          <li>IBM QRadar</li>
+          <li>Google SecOps / Chronicle</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="sk-icon">⚔️</div>
+        <div class="sk-title">Offensive Security</div>
+        <ul class="sk-list">
+          <li>Metasploit Framework</li>
+          <li>Burp Suite & OWASP ZAP</li>
+          <li>Nmap & OSINT Framework</li>
+          <li>Network & AD exploitation</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal d3">
+        <div class="sk-icon">🌐</div>
+        <div class="sk-title">Network & Forensics</div>
+        <ul class="sk-list">
+          <li>Wireshark & TCPdump</li>
+          <li>Suricata IDS/IPS</li>
+          <li>TCP/IP stack analysis</li>
+          <li>Cisco Packet Tracer</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal d4">
+        <div class="sk-icon">📜</div>
+        <div class="sk-title">Frameworks & Governance</div>
+        <ul class="sk-list">
+          <li>NIST CSF & ISO 27001</li>
+          <li>MITRE ATT&CK</li>
+          <li>CIA Triad & IR Lifecycle</li>
+          <li>Risk-based decision making</li>
+        </ul>
+      </div>
+    </div>
+    <p class="skills-note reveal">My diverse skill set ensures I can seamlessly integrate into security teams, providing comprehensive protection across offensive, defensive, and governance functions.</p>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="reveal"><span class="pill-label">Technology & Education</span></div>
+    <h2 class="section-heading reveal">My Certifications</h2>
+    <p class="certs-desc reveal">Leveraging formal training and recognised certifications to ensure depth and credibility in every engagement.</p>
+    <div class="certs-grid">
+      <div class="cert-card reveal d1">
+        <div class="cert-icon-box">🎓</div>
+        <div>
+          <div class="cert-cat">Foundation</div>
+          <div class="cert-name">BSc Electrical & Control Engineering</div>
+          <div class="cert-org">IUEA Kampala · 2019–2023 · Second Class Honours</div>
         </div>
-    </nav>
-
-    <section id="home" class="pt-32 pb-20 px-6">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded-full mono text-xs mb-4 uppercase tracking-widest font-bold">Security Analyst</span>
-                
-                <p class="text-lg text-slate-400 mb-8 max-w-lg leading-relaxed">
-                    After earning my <span class="text-emerald-500 text-lg  mb-8 max-w-2xl mx-auto text-center leading-relaxed">BSc in electrical engineering</span>,I followed my passion for technology by pivoting into 
-                    <span class="text-emerald-500">security analyst </span>,a move backed by 
-                    <span class="text-emerald-500">google foundation cybersecurity</span> and <span class="text-emerald-500">ALX africa academy</span>.
-                    This unique background allows me to align technical solutions with organizational business goals.
-                    Currently, as an analyst, I drive into protecting and <span class="text-emerald-500">monitoring  systems installation, protecting  computer  and networking  systems,  network infrastructure</span>.
-                    I focus on ensuring high availability and seamless performance for critical systems.<br>
-                    Driven by a mindset of continuous improvement, I am actively expanding my expertise in <span class="text-emerald-500">penetration testing, security audits, security operations center analyst  SOC</span>.
-                    I am looking to leverage my infrastructure experience to transition into security-focused roles where I can protect the systems .
-
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://github.com/rolandslt/" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold transition border border-slate-700 flex items-center gap-2">
-                        View GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/roland-lulando-00a54b265" target="_blank" class="border border-slate-700 hover:border-emerald-500 px-6 py-3 rounded-lg font-semibold transition text-white">LinkedIn</a>
-                    <a href="https://docs.google.com/document/d/14CN1LJ_41JRMAzVLqeRWHSWAFcs0Xrn85imBNqndEu4/edit?usp=sharing" target="_blank" class="border border-slate-700 hover:border-emerald-500 px-6 py-3 rounded-lg font-semibold transition text-white">Resume/CV</a>
-                </div>
-                
-            </div>
-            <div class="relative justify-self-center">
-                <div class="absolute -inset-4 bg-emerald-500/10 rounded-full blur-3xl opacity-30"></div>
-                <img src="./image/dp.jpeg" alt="Roland Lulango" class="relative rounded-2xl w-64 h-64 md:w-80 md:h-80 object-cover border-2 border-slate-800 shadow-2xl grayscale hover:grayscale-0 transition duration-500">
-            </div>
+        <span class="cert-badge" style="background:#e8e2da;color:#6b6b6b;">Graduated</span>
+      </div>
+      <a href="./image/Coursera TEW7LZWM9OEV.pdf" target="_blank" class="cert-card reveal d2">
+        <div class="cert-icon-box">🔐</div>
+        <div>
+          <div class="cert-cat">Cybersecurity</div>
+          <div class="cert-name">Google Cybersecurity Professional Certificate</div>
+          <div class="cert-org">Google / Coursera · 2025–2026</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-    </section>
-
-    <section id="skills" class="py-12 px-6">
-        <div class="max-w-6xl mx-auto text-center border-y border-slate-900 py-10">
-            <h2 class="text-xs font-bold text-slate-500 mb-8 uppercase tracking-[0.3em] mono">Technical Toolbelt/ core Skills</h2>
-            <div class="flex flex-wrap justify-center gap-4 text-xs mono">
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">Python</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">Django</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">DRF</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">PostgreSQL</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-blue-400">Wireshark</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-blue-400">Nmap</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">Linux CLI</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">SIEM</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">IDSs</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">DRF</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">Burp Suite</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-blue-400">Windows OS</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-blue-400">Microsoft Sentinel</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">Splunk</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">CIA triad</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">CISSP</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-emerald-400 font-bold">SOC</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md">ISO 27001</span>
-                <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-md text-blue-400">NIST CSF</span>
-            </div>
+        <span class="cert-badge">Certified</span>
+      </a>
+      <a href="./image/159-cybersecurity-certificate-lulando-roland.png" target="_blank" class="cert-card reveal d3">
+        <div class="cert-icon-box">🛡</div>
+        <div>
+          <div class="cert-cat">Cybersecurity</div>
+          <div class="cert-name">ALX Africa Cybersecurity Certificate</div>
+          <div class="cert-org">ALX Africa · 2025–2026</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-    </section>
-
-    <section id="path" class="py-16 px-6 bg-slate-900/30">
-        <div class="max-w-6xl mx-auto text-center mb-12">
-            <h2 class="text-3xl font-bold text-white mb-4 italic tracking-wide">My Transition Path</h2>
-            <p class="text-slate-400">Combining an Engineering background with new-age digital skills.</p>
+        <span class="cert-badge">Certified</span>
+      </a>
+      <a href="./image/Networking_Basics_certificate_lulangoroland46-gmail-com_72ccfc85-988a-4c80-807c-ab801937b7cc.pdf" target="_blank" class="cert-card reveal d1">
+        <div class="cert-icon-box">🌐</div>
+        <div>
+          <div class="cert-cat">Networking</div>
+          <div class="cert-name">CISCO Networking Basics Certificate</div>
+          <div class="cert-org">CISCO Networking Academy · 2026</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-        
-        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-
-            <div class="p-8 border border-slate-800 rounded-xl bg-slate-950/50">
-                <div class="text-emerald-500 mb-4 font-bold mono text-xs">[FOUNDATION]</div>
-                <h4 class="text-xl font-bold text-white mb-4">Electrical & Control</h4>
-                <p class="text-sm text-slate-400 leading-relaxed mb-4">BSc Science background. Expert in physical control systems, signal analysis, and automated hardware.</p>
-                <span class="text-[10px] mono text-slate-500 border border-slate-800 px-2 py-1 rounded">GRADUATED</span>
-            </div>
-
-            <a href="./image/Coursera TEW7LZWM9OEV.pdf" target="_blank" 
-                class="flex flex-col p-8 border border-emerald-500/30 rounded-xl bg-slate-900/40 relative overflow-hidden hover:border-emerald-400 transition h-full"">
-
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 mono">
-                        CERTIFIED
-                    </div>
-
-                    <div class="text-emerald-500 mb-4 font-bold mono text-xs">[CYBERSECURITY]</div>
-                    <h4 class="text-xl font-bold text-white mb-4">Google Cybersecurity Certificate</h4>
-
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Comprehensive training program covering foundational cybersecurity concepts and practical skills, including:
-                    </p>
-                    <ul class="pl-4 space-y-1 text-xs text-slate-400 mono">
-                        <li>&gt;Security principles (CIA triad, risk management)</li>
-                        <li>&gt;Network security fundamentals</li>
-                        <li>&gt;Linux command-line operations</li>
-                        <li>&gt;Threat detection and analysis</li>
-                        <li>&gt;Security monitoring and log analysis (SIEM concepts)</li>
-                        <li>&gt;Incident response fundamentals</li>
-                        <li>&gt;Common attack vectors (phishing, malware, social engineering)</li>
-                        <li>&gt;Python basics for security tasks</li>
-                    </ul>
-
-                    <span class="text-[10px] mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded mt-auto">
-                        VIEW CERTIFICATE
-                    </span>
-                </a>
-
-            <a href="./image/159-cybersecurity-certificate-lulando-roland.png" target="_blank" 
-                class="flex flex-col p-8 border border-emerald-500/30 rounded-xl bg-slate-900/40 relative overflow-hidden hover:border-emerald-400 transition h-full">
-
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 mono">
-                        CERTIFIED
-                    </div>
-
-                    <div class="text-emerald-500 mb-4 font-bold mono text-xs">[CYBERSECURITY]</div>
-                    <h4 class="text-xl font-bold text-white mb-4">ALX Africa Cybersecurity Certificate</h4>
-
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Built foundational skills in incident response (log analysis, endpoint monitoring, phishing and malware triage) and penetration testing (reconnaissance, network/Active Directory exploitation, reporting), while applying frameworks like National Institute of Standards and Technology (NIST) and International Organization for Standardization (ISO 27001) for risk-based decision-making; 
-                    </p>
-                    
-                    <span class="text-[10px] mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded mt-auto">
-                        VIEW CERTIFICATE
-                    </span>
-            </a>
-
-            <a href="./image/Networking_Basics_certificate_lulangoroland46-gmail-com_72ccfc85-988a-4c80-807c-ab801937b7cc.pdf" target="_blank" 
-                class="flex flex-col p-8 border border-emerald-500/30 rounded-xl bg-slate-900/40 relative overflow-hidden hover:border-emerald-400 transition h-full">
-
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 mono">
-                        CERTIFIED
-                    </div>
-
-                    <div class="text-emerald-500 mb-4 font-bold mono text-xs">[NETWORKING]</div>
-                    <h4 class="text-xl font-bold text-white mb-4">CISCO Networking Basics Certificate</h4>
-
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                       Built foundational knowledge in network infrastructure, essential for cybersecurity and system administration roles.
-                    </p>
-                    <ul class="pl-4 space-y-1 text-xs text-slate-400 mono">
-                        <li>&gt;Application Layer services</li>
-                        <li>&gt;IPv4 addresses</li> 
-                        <li>&gt;Network Media</li>
-                        <li>&gt;Network Types</li>
-                        <li>&gt;Protocols Standards</li>
-                        <li>&gt;Wireless Access</li>
-                    </ul>
-                    <span class="text-[10px] mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded mt-auto">
-                        VIEW CERTIFICATE
-                    </span>
-            </a>
-               <a href="./image/70-back-end-web-development-certificate-lulando-roland.png" target="_blank" 
-                class="flex flex-col p-8 border border-emerald-500/30 rounded-xl bg-slate-900/40 relative overflow-hidden hover:border-emerald-400 transition h-full">
-
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 mono">
-                        CERTIFIED
-                    </div>
-
-                    <div class="text-emerald-500 mb-4 font-bold mono text-xs">[PROGRAMMING LANGUAGE]</div>
-                    <h4 class="text-xl font-bold text-white mb-4">ALX Africa Python/Django Certificate</h4>
-
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                       Built foundational knowledge in Python and Django, essential for backend development and web application security.
-                    </p>
-                    <ul class="pl-4 space-y-1 text-xs text-slate-400 mono">
-                        <li>&gt;Problem solving</li>
-                        <li>&gt;Communication skills</li> 
-                        <li>&gt;Time management</li>
-                        <li>&gt;Teamwork</li>
-                        <li>&gt;Leadership skills</li>
-                        <li>&gt;Critical thinking</li>
-                    </ul>
-                    
-                    <span class="text-[10px] mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded mt-auto">
-                        VIEW CERTIFICATE
-                    </span>
-            </a>
-            </a>
-               <a href="./image/89-professional-foundations-certificate-lulando-roland.png" target="_blank" 
-                class="flex flex-col p-8 border border-emerald-500/30 rounded-xl bg-slate-900/40 relative overflow-hidden hover:border-emerald-400 transition h-full">
-
-                    <div class="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-bold px-3 py-1 mono">
-                        CERTIFIED
-                    </div>
-
-                    <div class="text-emerald-500 mb-4 font-bold mono text-xs">[CORE/TECHNICAL SKILLS]</div>
-                    <h4 class="text-xl font-bold text-white mb-4">ALX Africa Professional Foundations Certificate</h4>
-
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                       Built foundational knowledge in professional skills, essential for career development and workplace success.
-                    </p>
-                    
-                    <span class="text-[10px] mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded mt-auto">
-                        VIEW CERTIFICATE
-                    </span>
-            </a>
+        <span class="cert-badge">Certified</span>
+      </a>
+      <a href="./image/ethical_hacking_certificate.pdf" target="_blank" class="cert-card reveal d2">
+        <div class="cert-icon-box">⚔️</div>
+        <div>
+          <div class="cert-cat">Ethical Hacking</div>
+          <div class="cert-name">CISCO Ethical Hacking Certificate</div>
+          <div class="cert-org">CISCO Networking Academy · 2026</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-
-    </section>
-
-    <section id="projects" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-2xl font-bold text-white mb-10 flex items-center gap-4">
-                <span class="h-px w-12 bg-emerald-500"></span> Current Lab Work
-            </h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-slate-900/40 border border-slate-800 p-8 rounded-xl hover:border-emerald-500/40 transition">
-                    <h3 class="text-xl font-bold text-white mb-3 tracking-tight underline decoration-emerald-500/30 underline-offset-8">HACK THE BOX Lab</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Junior penetration testing lab work in Hack The Box platform.</p>
-                    <span class="text-xs text-emerald-500 mono font-bold">#HACKTHEBOX #Security #Penetration testing  </span>
-                </div>
-                <div class="bg-slate-900/40 border border-slate-800 p-8 rounded-xl hover:border-emerald-500/40 transition">
-                    <h3 class="text-xl font-bold text-white mb-3 tracking-tight underline decoration-emerald-500/30 underline-offset-8">Defensive Monitoring Lab ALX lab</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Simulating SOC environments to learn how to monitor network logs and identify suspicious traffic patterns.</p>
-                    <span class="text-xs text-emerald-500 mono font-bold">#SOC #Defensive #Wireshark #SIEM </div></span>
-                </div>
-            </div>
-            
-        
+        <span class="cert-badge">Certified</span>
+      </a>
+      <a href="./image/70-back-end-web-development-certificate-lulando-roland.png" target="_blank" class="cert-card reveal d3">
+        <div class="cert-icon-box">⚙️</div>
+        <div>
+          <div class="cert-cat">Programming</div>
+          <div class="cert-name">ALX Africa Python / Django Certificate</div>
+          <div class="cert-org">ALX Africa · 2025–2026</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-    </section>
-
-    <section class="py-20 text-center">
-        <div class="max-w-2xl mx-auto px-6">
-            <p class="text-slate-500 italic text-xl">"He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."</p>
-            <p class="text-emerald-500 font-bold mono text-xs mt-6 tracking-[0.5em] uppercase">Proverbs 13:20</p>
+        <span class="cert-badge">Certified</span>
+      </a>
+      <a href="./image/89-professional-foundations-certificate-lulando-roland.png" target="_blank" class="cert-card reveal d3">
+        <div class="cert-icon-box">💼</div>
+        <div>
+          <div class="cert-cat">Core Skills</div>
+          <div class="cert-name">ALX Africa Professional Foundations</div>
+          <div class="cert-org">ALX Africa · 2025</div>
+          <div class="cert-view">View Certificate ↗</div>
         </div>
-    </section>
+        <span class="cert-badge">Certified</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <footer class="py-12 border-t border-slate-900 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
-                <h3 class="text-white font-bold text-xl tracking-tight uppercase">Roland Lulango</h3>
-                <p class="text-slate-500 text-sm italic font-medium">Security Analyst</p>
-                <div class="mt-4 text-xs text-slate-500 mono space-y-1">
-                    <p>STATUS: BUILDING CAREER</p>
-                    <p>LOCATION: KAMPALA, UGANDA</p> </div>
-            </div>
-            
-            <div class="flex flex-col items-center md:items-end gap-3 text-sm">
-                <p class="text-slate-400 font-mono tracking-tighter text-base">(+256) 709069329</p>
-                
-                <div class="flex items-center gap-2 group">
-                    <a href="mailto:lulangoroland46@gmail.com" id="email" class="text-emerald-500 hover:text-emerald-400 font-bold mono transition">lulangoroland46@gmail.com</a>
-                    <button onclick="copyEmail()" class="text-[10px] bg-slate-900 border border-slate-800 px-2 py-1 rounded text-slate-500 hover:text-white transition uppercase">Copy</button>
-                </div>
+<!-- LABS -->
+<section id="labs">
+  <div class="section-inner">
+    <div class="reveal"><span class="pill-label">Portfolio</span></div>
+    <h2 class="section-heading reveal">Security Labs in Action</h2>
+    <p style="font-size:15px;color:var(--text-muted);margin-bottom:2rem;max-width:560px;line-height:1.75;" class="reveal">Hands-on exercises demonstrating my attention to detail, analytical mindset, and real-world security capability.</p>
+    <div class="labs-grid">
+      <div class="lab-card reveal d1">
+        <div class="lab-cat">[Audit]</div>
+        <h3 class="lab-title">Internal Security Audit Lab</h3>
+        <p class="lab-desc">Applied NIST CSF to assess risk, compliance, and security posture for a fictional company — identifying gaps and delivering a structured remediation plan.</p>
+        <div class="lab-tags"><span class="lab-tag">NIST CSF</span><span class="lab-tag">Risk Assessment</span><span class="lab-tag">Compliance</span></div>
+      </div>
+      <div class="lab-card reveal d2">
+        <div class="lab-cat">[Offensive]</div>
+        <h3 class="lab-title">Hack The Box Labs</h3>
+        <p class="lab-desc">Active practitioner on HTB — real-world offensive and defensive labs covering exploitation techniques, privilege escalation, and defensive countermeasures.</p>
+        <div class="lab-tags"><span class="lab-tag">HackTheBox</span><span class="lab-tag">Penetration Testing</span><span class="lab-tag">Exploitation</span></div>
+      </div>
+      <div class="lab-card reveal d3">
+        <div class="lab-cat">[Defensive]</div>
+        <h3 class="lab-title">Defensive Monitoring Lab</h3>
+        <p class="lab-desc">Simulated SOC environments to monitor network logs, identify suspicious traffic patterns, and triage security alerts using SIEM tools and Wireshark.</p>
+        <div class="lab-tags"><span class="lab-tag">SOC</span><span class="lab-tag">Wireshark</span><span class="lab-tag">SIEM</span></div>
+      </div>
+      <div class="lab-card reveal d1">
+        <div class="lab-cat">[Social Engineering]</div>
+        <h3 class="lab-title">Phishing Email Detection & Awareness System</h3>
+        <p class="lab-desc">Designed and deployed a phishing detection and staff awareness programme — building custom detection rules and educational campaigns to reduce organisational susceptibility to social engineering attacks.</p>
+        <div class="lab-tags"><span class="lab-tag">Phishing</span><span class="lab-tag">Detection Rules</span><span class="lab-tag">Security Awareness</span><span class="lab-tag">OSINT</span></div>
+      </div>
+      <div class="lab-card reveal d2">
+        <div class="lab-cat">[Vulnerability Assessment]</div>
+        <h3 class="lab-title">Vulnerability Assessment Testing Report</h3>
+        <p class="lab-desc">Conducted a full vulnerability assessment on a live production website — identifying critical attack surfaces, risk-ranking findings, and delivering a structured remediation report aligned with industry best practices.</p>
+        <div class="lab-tags"><span class="lab-tag">Nmap</span><span class="lab-tag">Burp Suite</span><span class="lab-tag">OWASP ZAP</span><span class="lab-tag">Nikto</span></div>
+      </div>
+    </div>
+    <a href="labs.html" class="btn-brown reveal">See All Labs →</a>
+  </div>
+</section>
 
-                <div class="flex gap-8 mt-4">
-                    <a href="https://github.com/rolandslt/" target="_blank" class="text-white hover:text-emerald-500 transition text-xs uppercase font-bold tracking-widest">GitHub</a>
-                    <a href="https://www.linkedin.com/in/roland-lulando-00a54b265" target="_blank" class="text-white hover:text-emerald-500 transition text-xs uppercase font-bold tracking-widest">LinkedIn</a>
-                </div>
-            </div>
+<!-- WHAT SETS ME APART -->
+<section id="apart">
+  <div class="section-inner">
+    <div class="reveal"><span class="pill-label">Value Proposition</span></div>
+    <h2 class="section-heading reveal">What Sets Me Apart</h2>
+    <div class="apart-grid">
+      <div class="apart-card reveal d1">
+        <div class="apart-title">Engineering Meets Security</div>
+        <p class="apart-desc">My BSc in Electrical Engineering gives me a systems-level understanding that most analysts lack — I see infrastructure from the ground up.</p>
+      </div>
+      <div class="apart-card reveal d2">
+        <div class="apart-title">Analytical & Detail-Oriented</div>
+        <p class="apart-desc">Every log entry tells a story. I approach threat detection with the same precision I used in engineering — nothing is overlooked.</p>
+      </div>
+      <div class="apart-card reveal d3">
+        <div class="apart-title">Offensive & Defensive Balance</div>
+        <p class="apart-desc">I understand both sides of the battlefield — from active penetration testing to SOC monitoring and incident response.</p>
+      </div>
+      <div class="apart-card reveal d4">
+        <div class="apart-title">Professional, Reliable & Discreet</div>
+        <p class="apart-desc">Security requires trust. I handle sensitive information with discretion and hold myself to the highest standards of professionalism.</p>
+      </div>
+    </div>
+    <p class="apart-note reveal">I take full ownership of my work and ensure every task is completed thoroughly, accurately, and in alignment with organisational security goals.</p>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-sec">
+  <p class="quote-text reveal">"He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."</p>
+  <p class="quote-ref reveal">Proverbs 13:20</p>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0;">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="reveal"><span class="pill-label">Get In Touch</span></div>
+      <h2 class="reveal">Let's Work Together</h2>
+      <p class="reveal">If you're looking for a Cybersecurity Analyst who brings engineering depth, analytical rigour, and a proactive security mindset — I'm ready to contribute meaningfully to your team.</p>
+      <div class="contact-card reveal d1">
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-val"><a id="contact-email" href="#">lulangoroland46 [at] gmail.com</a></div>
+      </div>
+      <div class="contact-card reveal d2">
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-val">(+256) 709 069 329</div>
+      </div>
+      <div class="contact-card reveal d3">
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-val">Kampala, Uganda · Open to remote</div>
+      </div>
+      <div class="contact-card reveal d4">
+        <div class="contact-card-label">Profiles</div>
+        <div class="contact-card-val">
+          <a href="https://github.com/rolandslt/" target="_blank">GitHub ↗</a> &nbsp;·&nbsp;
+          <a href="https://www.linkedin.com/in/roland-lulando-00a54b265" target="_blank">LinkedIn ↗</a>
         </div>
-        <div class="mt-12 text-center text-[10px] text-slate-800 mono">
-            &copy; 2026 // JUNIOR_ENGINEER_PORTFOLIO
-        </div>
-    </footer>
+      </div>
+    </div>
+    <div class="contact-right">
+      <img src="./image/dp.jpeg" alt="Roland Lulando" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="contact-placeholder" style="display:none;">Profile photo</div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        function copyEmail() {
-            const email = "lulangoroland46@gmail.com";
-            navigator.clipboard.writeText(email).then(() => {
-                alert("Email copied to clipboard!");
-            });
-        }
-    </script>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Roland Lulando Matembera</div>
+      <div class="footer-role">Cybersecurity Analyst · Kampala, Uganda</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/rolandslt/" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/roland-lulando-00a54b265" target="_blank">LinkedIn</a>
+      <a href="mailto:lulangoroland46@gmail.com">Email</a>
+      <a href="labs.html">Labs</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Roland Lulando — Cybersecurity Analyst</div>
+</footer>
 
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero-left .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+    });
+    // Assemble email at runtime to prevent obfuscation
+    var u = 'lulangoroland46', d = 'gmail.com';
+    var el = document.getElementById('contact-email');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+  });
+</script>
 </body>
 </html>
