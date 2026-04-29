@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Labs | Roland Lulando</title>
+  <title>SOC & Blue Team Defense Labs | Roland Lulando</title>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -20,23 +20,27 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(250,248,245,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); height: 62px; display: flex; align-items: center; padding: 0 3rem; }
-    .nav-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .nav-logo { font-family: var(--font-mono); font-size: 13px; color: var(--text); text-decoration: none; letter-spacing: 1px; }
     .nav-logo span { color: var(--brown); }
+    .nav-links { display: flex; gap: 1rem; align-items: center; }
     .nav-back { font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
     .nav-back:hover { color: var(--brown); }
+    .nav-sep { color: var(--text-light); font-size: 12px; }
 
     .page-header { padding: 110px 3rem 3rem; max-width: 1200px; margin: 0 auto; }
+    .cat-icon-big { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
     .pill-label { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); background: var(--warm-100); border: 1px solid var(--warm-200); padding: 5px 14px; border-radius: 100px; margin-bottom: 1.25rem; }
     .page-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-    .page-sub { font-size: 15px; color: var(--text-muted); max-width: 500px; }
+    .divider { width: 40px; height: 3px; background: var(--brown-light); border-radius: 2px; margin: 1rem 0 1rem; }
+    .page-sub { font-size: 15px; color: var(--text-muted); max-width: 560px; line-height: 1.75; }
 
     .labs-section { padding: 0 3rem 5rem; }
     .labs-inner { max-width: 1200px; margin: 0 auto; }
     .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
 
     .lab-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: all 0.25s; position: relative; overflow: hidden; }
-    .lab-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--brown-light); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+    .lab-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--brown-light), var(--brown)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
     .lab-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); border-color: var(--warm-200); }
     .lab-card:hover::before { transform: scaleX(1); }
     .lab-cat { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); margin-bottom: 0.75rem; }
@@ -46,53 +50,99 @@
     .lab-date { font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
     .lab-cta { font-size: 11px; font-weight: 600; color: var(--brown); background: var(--brown-bg); padding: 4px 10px; border-radius: 4px; }
 
-    .empty { text-align: center; padding: 4rem 2rem; color: var(--text-light); font-family: var(--font-mono); font-size: 13px; }
+    .empty-state { text-align: center; padding: 5rem 2rem; }
+    .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+    .empty-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .empty-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 2rem; }
+    .btn-brown { display: inline-block; background: var(--brown); color: var(--white); font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 7px; text-decoration: none; transition: all 0.2s; margin-top: 1rem; }
+    .btn-brown:hover { background: var(--brown-mid); transform: translateY(-1px); }
+
+    .other-cats { max-width: 1200px; margin: 0 auto; padding: 0 3rem 4rem; }
+    .other-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem; }
+    .other-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+    .other-link { font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; border: 1px solid var(--warm-200); padding: 7px 16px; border-radius: 100px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .other-link:hover { border-color: var(--brown-light); color: var(--brown); background: var(--warm-50); }
 
     footer { padding: 2rem 3rem; text-align: center; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .page-header, .labs-section, .other-cats { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">ROLAND<span>@</span>LULANDO</a>
-      <a href="index.html" class="nav-back">← Back to Home</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-back">Home</a>
+        <span class="nav-sep">/</span>
+        <a href="labs.html" class="nav-back">All Labs</a>
+        <span class="nav-sep">/</span>
+        <span style="font-size:13px;font-weight:600;color:var(--text);">SOC & Blue Team Defense</span>
+      </div>
     </div>
   </nav>
 
   <div class="page-header">
-    <div class="reveal"><span class="pill-label">Portfolio</span></div>
-    <h1 class="page-title reveal">All Labs</h1>
-    <p class="page-sub reveal">Security exercises, audits, and hands-on simulations demonstrating real-world capability.</p>
+    <span class="cat-icon-big reveal">🛡</span>
+    <div class="reveal"><span class="pill-label">SOC & Blue Team</span></div>
+    <h1 class="page-title reveal">SOC & Blue Team Defense</h1>
+    <div class="divider reveal"></div>
+    <p class="page-sub reveal">Defensive monitoring, SOC alert triage, SIEM operations, log analysis, and network traffic investigation — simulating the work of a Tier 1 and Tier 2 SOC analyst.</p>
   </div>
 
   <section class="labs-section">
     <div class="labs-inner">
       <div class="labs-grid" id="labsContainer">
-        <div class="empty">Loading labs...</div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-light);padding:1rem;">Loading...</div>
       </div>
     </div>
   </section>
 
+  <div class="other-cats">
+    <p class="other-label">Other categories</p>
+    <div class="other-grid">
+      <a href="labs-audit.html" class="other-link">📋 Security Auditing</a>
+      <a href="labs-offensive.html" class="other-link">⚔️ Penetration Testing</a>
+      <a href="labs-social-engineering.html" class="other-link">🎣 Phishing & Social Engineering</a>
+      <a href="labs-vulnerability.html" class="other-link">🔍 Vulnerability Assessment</a>
+    </div>
+  </div>
+
   <footer>© 2026 Roland Lulando — Cybersecurity Analyst</footer>
 
   <script>
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    const CAT = "Defensive";
+    const obs = new IntersectionObserver(e => {
+      e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('visible'); obs.unobserve(x.target); } });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-    setTimeout(() => document.querySelectorAll('.page-header .reveal').forEach((el,i) => setTimeout(() => el.classList.add('visible'), 100 + i*100)), 50);
+    setTimeout(() => document.querySelectorAll('.page-header .reveal').forEach((el,i) => setTimeout(() => el.classList.add('visible'), 80 + i*80)), 50);
 
     fetch("labs.json")
       .then(r => r.json())
       .then(data => {
         const c = document.getElementById("labsContainer");
+        const filtered = data.filter(lab => lab.category === CAT);
         c.innerHTML = '';
-        if (!data.length) { c.innerHTML = '<div class="empty">No labs yet — check back soon.</div>'; return; }
-        data.forEach((lab, i) => {
+
+        if (!filtered.length) {
+          c.innerHTML = `<div class="empty-state">
+            <div class="empty-icon">🔬</div>
+            <div class="empty-title">Labs coming soon</div>
+            <p class="empty-desc">I am actively working on labs in this category. Check back soon or explore other categories.</p>
+            <a href="labs.html" class="btn-brown">See All Labs</a>
+          </div>`;
+          return;
+        }
+
+        filtered.forEach((lab, i) => {
           const a = document.createElement("a");
           a.href = `lab.html?id=${lab.id}`;
           a.className = "lab-card reveal";
-          a.style.transitionDelay = `${i * 0.07}s`;
+          a.style.transitionDelay = `${i * 0.08}s`;
           a.innerHTML = `
             <div class="lab-cat">[${lab.category}]</div>
             <h3 class="lab-title">${lab.title}</h3>
@@ -105,7 +155,9 @@
           requestAnimationFrame(() => obs.observe(a));
         });
       })
-      .catch(() => { document.getElementById("labsContainer").innerHTML = '<div class="empty">Could not load labs. Ensure labs.json is present.</div>'; });
+      .catch(() => {
+        document.getElementById("labsContainer").innerHTML = `<div class="empty-state"><div class="empty-title">Could not load labs</div><p class="empty-desc">Ensure labs.json is in the same directory.</p><a href="labs.html" class="btn-brown">See All Labs</a></div>`;
+      });
   </script>
 </body>
 </html>
