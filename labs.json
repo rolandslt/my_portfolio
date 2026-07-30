@@ -20,7 +20,7 @@
     "full_description": "This project was conducted during my internship at FUTURE Intern. The objective was to reduce the organisation's exposure to social engineering attacks by building a structured phishing detection and awareness programme. The work involved analysing phishing email patterns and designing custom detection rules to flag suspicious messages. Alongside the technical detection layer, I developed and deployed an educational awareness campaign targeting staff — covering how to identify phishing attempts, what to do when suspicious emails are received, and the importance of reporting. The project resulted in a measurable improvement in phishing awareness across the organisation and a documented set of detection rules for ongoing use.",
     "tools": ["Email Analysis", "Detection Rules", "Security Awareness", "OSINT Framework"],
     "video": null,
-    "details_pdf": "pdfs/Phishing_report.pdf",
+    "details_pdf": "pdfs/phishing_report.pdf",
     "response_pdf":   null,
     "github": "https://github.com/rolandslt/FUTURE_CS_1/tree/main/task_2",
     "date": "2026-04-07"
@@ -46,9 +46,9 @@
     "full_description": "This lab focused on understanding the fundamentals of offensive security, including setting up the attacking environment, connecting to HTB labs through VPN, and performing basic target enumeration. I identified open ports and discovered a vulnerable Telnet service running on the target machine(Port 23). By testing common default credentials, I successfully gained access to the system, demonstrating how weak authentication can lead to unauthorized access. This lab strengthened my understanding of reconnaissance, service enumeration, remote access protocols, and the importance of securing default configurations in real-world environments.ths lab pass with ‘root’and empty pass which represent telnet vulnerabilities to access easily the server, here i use nmap and ping for ports discovery and listening if the machine is up ",
     "tools": ["Nmap", "ping" ,"telnet"],
     "video": null,
-    "details_pdf": null,
+    "details_pdf": "pdfs/Meow.docx.pdf",
     "response_pdf": null,
-    "github": "https://app.hackthebox.com/public/users/3144700",
+    "github": null,
     "labs":"https://labs.hackthebox.com/achievement/machine/3144700/394",
     "date": "2026-02-11"
   },
@@ -62,7 +62,7 @@
     "video": null,
     "details_pdf": null,
     "response_pdf": null,
-    "github": "https://app.hackthebox.com/public/users/3144700",
+    "github": null,
     "labs":"https://labs.hackthebox.com/achievement/machine/3144700/393",
     "date": "2026-02-19"
   },
@@ -76,7 +76,7 @@
     "video": null,
     "details_pdf": null,
     "response_pdf": null,
-    "github": "https://app.hackthebox.com/public/users/3144700",
+    "github": null,
     "labs":"https://labs.hackthebox.com/achievement/machine/3144700/395",
     "date": "2026-02-25"
   }
