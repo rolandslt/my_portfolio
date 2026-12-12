@@ -1,0 +1,41 @@
+
+{
+  "labs": [
+    {
+      "id": "network-segmentation",
+      "title": "Enterprise Network Segmentation & Firewall Security Lab",
+      "category": "Network Security",
+      "subtitle": "VLAN Segmentation and Firewall Policy Enforcement",
+      "summary": "A virtualized network security lab built with OPNsense and VMware Workstation to demonstrate network segmentation, access control, and traffic filtering.",
+      "overview": "Designed and implemented a segmented network environment using OPNsense 26.7. The lab separates management, trusted, IoT, and guest devices into distinct network segments and applies firewall policies to control communication.",
+      "implementations": [
+        "IEEE 802.1Q VLAN segmentation.",
+        "Management network using an untagged connection.",
+        "VLAN 10 for Trusted clients.",
+        "VLAN 20 for IoT clients.",
+        "VLAN 30 for Guest clients.",
+        "Inter-VLAN traffic control through OPNsense firewall rules.",
+        "Network access restrictions using least-privilege firewall policies.",
+        "Connectivity and traffic-filtering tests across network segments."
+      ],
+      "architecture": [
+        "WAN: VMware VMnet8 (NAT).",
+        "Firewall: OPNsense 26.7.",
+        "LAN: VMware VMnet2 (Internal Network).",
+        "Management: Ubuntu — 192.168.1.10.",
+        "VLAN 10 — Trusted: 192.168.10.199.",
+        "VLAN 20 — IoT: 192.168.20.143.",
+        "VLAN 30 — Guest: 192.168.30.174."
+      ],
+      "technologies": [
+        "OPNsense",
+        "VMware Workstation",
+        "Alpine Linux",
+        "Ubuntu",
+        "IEEE 802.1Q VLANs"
+      ],
+      "image": "assets/images/projects/opnsense-dashboard.png",
+      "github": "https://github.com/rolandslt/Enterprise-Network-Segmentation-and-Firewall-Security-Lab"
+    }
+  ]
+}

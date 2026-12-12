@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Cybersecurity and Network Security projects by Roland Lulando.">
+
+    <title>Projects | Roland Lulando</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">RL<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#expertise">Expertise</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">PRACTICAL EXPERIENCE</p>
+
+                <h1>
+                    Projects &
+                    <span>Proof of Work.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A collection of practical cybersecurity and
+                    network security projects demonstrating my
+                    technical skills, problem-solving approach,
+                    and continuous learning.
+                </p>
+            </div>
+        </section>
+
+        
+        <section id="projects" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">NETWORK SECURITY ENGINEERING</p>
+                <h2>Featured Project</h2>
+            </div>
+
+           <div id="project-list"></div>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>© 2026 Roland Lulando. All rights reserved.</p>
+    </footer>
+
+   <script>
+    fetch("data/labs.json")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not load projects.");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const container = document.getElementById("project-list");
+
+            container.innerHTML = data.labs.map(lab => `
+                <article class="project-card">
+                    <p class="eyebrow">${lab.category}</p>
+                    <h3>${lab.title}</h3>
+                    <p>${lab.summary}</p>
+
+                    <div class="project-tech">
+                        ${lab.technologies.map(tech => `
+                            <span>${tech}</span>
+                        `).join("")}
+                    </div>
+
+                    <div class="project-buttons">
+                        <a href="lab.html?id=${encodeURIComponent(lab.id)}"
+                           class="btn primary">
+                            View Project Details
+                        </a>
+                    </div>
+                </article>
+            `).join("");
+        })
+        .catch(error => {
+            document.getElementById("project-list").textContent =
+                "Projects could not be loaded.";
+            console.error(error);
+        });
+</script>
+
+</body>
+</html>

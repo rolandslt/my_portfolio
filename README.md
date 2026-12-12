@@ -1,48 +1,66 @@
-# my_portfolio
+# Roland Lulando
 
+**Cybersecurity Analyst | Network Security | Security Engineering**
 
-# Roland's cyber career Portfolio 🌍💻
+I am an Electrical and Control Engineering graduate building practical expertise in cybersecurity, network security, and security operations.
 
-Welcome to my personal and professional career portfolio! This is where I share my journey, showcase the projects I'm working on, and continuously update my skills as I grow as a security analyst.
+I focus on understanding how systems and networks can be secured through hands-on projects, security assessments, vulnerability analysis, network segmentation, and defensive security practices.
 
-## 🧾 About This Project
+Through practical labs and technical projects, I explore security tools, investigate vulnerabilities, implement security controls, and document findings to strengthen my technical skills.
 
-This portfolio is built using **HTML** and **CSS** and serves as my digital resume. It includes:
+**Core Interests:** Network Security · Cybersecurity Operations · Vulnerability Assessment · Firewall Administration · Security Monitoring
 
-- A professional overview of my background and interests
-- A section for showcasing personal and collaborative projects
-- Links to my GitHub, LinkedIn, and other platforms
-- A timeline of my learning progress and milestones
+## Portfolio Features
 
-## 🚀 Purpose
+- Professional profile and technical expertise.
+- Practical cybersecurity and network security projects.
+- Project details, implementations, and network architecture.
+- Screenshots and links to project repositories.
+- Responsive design for desktop and mobile devices.
+- JSON-driven project management.
 
-The purpose of this project is to:
+## Technologies
 
-- Present myself as a developer to potential collaborators, employers, and clients
-- Track my learning journey and growth over time
-- Create a space where I can publish and document my work
+- HTML5
+- CSS3
+- JavaScript
+- JSON
+- Git and GitHub
 
-## 🛠️ Technologies Used
+## Project Structure
 
-- HTML5  
-- CSS3  
-- (More technologies will be added as I learn them!)
+```text
+my-portfolio
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── images/
+│       └── projects/
+├── data/
+│   └── labs.json
+├── index.html
+├── projects.html
+├── lab.html
+└── README.md
+```
 
-## 📈 Future Improvements
+## Adding New Projects
 
-- Make the site responsive for mobile and tablet devices
-- Add JavaScript for interactivity
-- Add animations and transitions for a more engaging experience
+Projects are managed through `data/labs.json`.
 
-## 👨‍💻 Contact
+To add a project:
+1. Add a new project object to the `labs` array.
+2. Provide its title, category, summary, overview, implementations, architecture, and technologies.
+3. Add the project repository URL.
+4. Add a screenshot under `assets/images/projects/` and specify its path in the JSON `image` field.
 
-Feel free to connect with me or check out my work:
+The portfolio automatically displays projects using the shared project listing and detail pages.
 
-- GitHub: (https://github.com/rolandslt)
-- LinkedIn:(https://linkedin.com/in/roland-lulando)
-- Email: lulangoroland46@gmail.com
-- Resume: lulangoroland46@gmail.com
+## Contact
+
+- **LinkedIn:** [Roland Lulando](https://www.linkedin.com/in/roland-lulando-00a54b265/)
+- **GitHub:** [rolandslt](https://github.com/rolandslt)
 
 ---
 
-> *This portfolio is a living document and will be updated regularly as I continue to grow as a developer.*
+© 2026 Roland Lulando. All rights reserved.
