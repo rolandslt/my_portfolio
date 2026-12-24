@@ -36,6 +36,47 @@
       ],
       "image": "assets/images/projects/opnsense-dashboard.png",
       "github": "https://github.com/rolandslt/Enterprise-Network-Segmentation-and-Firewall-Security-Lab"
+    },
+    {
+      "id": "ubuntu-server-administration",
+      "title": "Ubuntu Server Administration & Linux Services Lab",
+      "category": "Linux Server Administration",
+      "subtitle": "Server Configuration, Service Management and Security Hardening",
+      "summary": "A hands-on Ubuntu Server administration lab covering network configuration, secure remote access, user and permission management, systemd services, system logging and firewall administration.",
+      "overview": "Designed and administered an Ubuntu Server environment using VMware Workstation. The lab explores essential Linux server administration tasks, from network configuration and SSH hardening to service management, system troubleshooting and firewall configuration. Each implementation is documented with practical commands, configuration files and verification outputs.",
+      "implementations": [
+        "Ubuntu Server installation and initial system configuration.",
+        "Network configuration using Netplan and VLAN interfaces.",
+        "SSH remote administration and security hardening.",
+        "Linux user and group administration.",
+        "File ownership, permissions and shared directory management.",
+        "Systemd service management and boot analysis.",
+        "System log investigation using journalctl and system log files.",
+        "UFW firewall configuration and traffic control.",
+        "Service status verification and troubleshooting."
+      ],
+      "architecture": [
+        "Virtualization platform: VMware Workstation.",
+        "Operating system: Ubuntu Server.",
+        "Network interface configuration using Netplan.",
+        "VLAN-based network connectivity.",
+        "Remote administration through OpenSSH.",
+        "System and service management through systemd.",
+        "Firewall protection through UFW."
+      ],
+      "technologies": [
+        "Ubuntu Server",
+        "Linux",
+        "Bash",
+        "Netplan",
+        "OpenSSH",
+        "systemd",
+        "journalctl",
+        "UFW",
+        "VMware Workstation"
+      ],
+      "image": "assets/images/projects/server_login.png",
+      "github": "https://github.com/rolandslt/Linux_Server_Administration_Lab"
     }
   ]
 }
