@@ -77,6 +77,130 @@
       ],
       "image": "assets/images/projects/server_login.png",
       "github": "https://github.com/rolandslt/Linux_Server_Administration_Lab"
+    },
+    {
+      "id": "windows-server-administration",
+      "title": "Windows Server Network Administration",
+      "category": "Windows Server",
+      "subtitle": "Enterprise Infrastructure & Active Directory Administration",
+      "summary": "An ongoing Windows Server administration project using VMware Workstation and Windows Server 2022 to explore enterprise infrastructure, centralized administration, network services, and security.",
+      "overview": "A practical Windows Server learning project focused on building, configuring, managing, and securing enterprise infrastructure in a virtualized lab environment. The project follows a structured learning roadmap covering server installation, Active Directory, Group Policy, network services, storage management, virtualization, security, and enterprise integration. The initial practical exercise focuses on deploying Active Directory Domain Services and promoting Windows Server 2022 to a Domain Controller.",
+      "implementations": [
+        "Windows Server 2022 installation and initial configuration.",
+        "Active Directory Domain Services (AD DS) role installation.",
+        "Creation of a new Active Directory forest and domain: DC.local.",
+        "Domain Controller promotion and configuration.",
+        "Forest and Domain Functional Level configuration using Windows Server 2016 levels.",
+        "DNS integration and Global Catalog configuration.",
+        "Domain Controller post-installation verification.",
+        "Progressive exploration of Group Policy, DHCP, DNS, storage, and other Windows Server services."
+      ],
+      "architecture": [
+        "Virtualization Platform: VMware Workstation.",
+        "Server Operating System: Windows Server 2022.",
+        "Directory Services: Active Directory Domain Services.",
+        "Domain: DC.local.",
+        "NetBIOS Domain Name: DC.",
+        "Forest Functional Level: Windows Server 2016.",
+        "Domain Functional Level: Windows Server 2016.",
+        "DNS Server: Integrated with Active Directory.",
+        "Global Catalog: Enabled."
+      ],
+      "technologies": [
+        "Windows Server 2022",
+        "VMware Workstation",
+        "Active Directory Domain Services",
+        "DNS",
+        "PowerShell",
+        "Group Policy",
+        "DHCP"
+      ],
+      "image": "assets/images/projects/srv-dashboard.png",
+      "github": "https://github.com/rolandslt/windows-server-administration-labs",
+      "status": "in-progress"
+    },
+    {
+      "id": "linux-server-administration",
+      "title": "Linux Server Administration",
+      "category": "Linux Administration",
+      "subtitle": "Linux System Administration & Infrastructure Management",
+      "summary": "An ongoing practical Linux administration project following the 16-unit ProLUG curriculum, focused on managing, securing, monitoring, and troubleshooting Linux systems in a virtualized laboratory environment.",
+      "overview": "An independent hands-on learning project designed to develop practical Linux Server Administration skills through structured theoretical preparation, laboratory exercises, implementation, verification, troubleshooting, and technical documentation. The learning roadmap follows the Professional Linux Users Group (ProLUG) curriculum and covers Linux fundamentals, storage, user management, networking, security, automation, containers, and incident response.",
+      "implementations": [
+        "Initial Linux Server Administration project setup.",
+        "Preparation of a virtualized laboratory environment.",
+        "Structured learning roadmap based on the 16-unit ProLUG curriculum.",
+        "Planned practical exercises covering Linux fundamentals and file operations.",
+        "Planned storage, user, group, and permission administration.",
+        "Planned network configuration and firewall management.",
+        "Planned package management and scripting exercises.",
+        "Planned monitoring, system hardening, and automation.",
+        "Planned troubleshooting and incident response exercises."
+      ],
+      "architecture": [
+        "Virtualization Platform: VMware Workstation / VirtualBox.",
+        "Server Operating System: Ubuntu Server.",
+        "Laboratory Environment: Independent virtual machine.",
+        "Learning Structure: 16-unit ProLUG curriculum.",
+        "Documentation: Practical exercises, verification, and troubleshooting."
+      ],
+      "technologies": [
+        "Ubuntu Server",
+        "Linux",
+        "Bash",
+        "SSH",
+        "systemd",
+        "UFW",
+        "Ansible",
+        "Docker",
+        "Kubernetes"
+      ],
+      "image": "assets/images/projects/server_login.png",
+      "github": "https://github.com/rolandslt/Linux_Server_Administration_Labs",
+      "status": "in-progress"
+    },
+
+    {
+      "id": "digital-forensics-investigation",
+      "title": "Digital Forensics Investigation Lab",
+      "category": "Digital Forensics",
+      "subtitle": "Digital Evidence Preservation & Investigation",
+      "summary": "An ongoing practical digital forensics project focused on investigation planning, evidence acquisition, preservation, integrity verification, artifact examination, and forensic reporting.",
+      "overview": "A structured Digital Forensics and Incident Response learning project focused on understanding investigative methodologies and proper digital evidence handling. The project uses practical exercises and investigation scenarios to develop skills in evidence identification, chain of custody, forensic imaging, integrity verification, artifact analysis, and technical reporting. The initial exercise focuses on developing an investigation workflow for a USB-and-network scenario.",
+      "implementations": [
+        "Initial Digital Forensics investigation project setup.",
+        "Investigation planning using a USB-and-network scenario.",
+        "Identification of potential digital evidence sources.",
+        "Evidence custody and secure storage planning.",
+        "Forensic imaging and integrity verification methodology.",
+        "Identification of relevant digital artifacts.",
+        "Distinguishing observations from investigative inferences.",
+        "Forensic investigation reporting methodology."
+      ],
+      "architecture": [
+        "Investigation Type: Digital Forensics.",
+        "Initial Scenario: USB-and-network investigation.",
+        "Methodology: Structured forensic investigation workflow.",
+        "Evidence Handling: Custody, secure storage, and integrity verification.",
+        "Analysis: Digital artifact examination.",
+        "Documentation: Investigation plans and forensic reports.",
+        "Authorization: Explicitly authorized systems and evidence only."
+      ],
+      "technologies": [
+        "Digital Forensics",
+        "Incident Response",
+        "Forensic Imaging",
+        "Evidence Preservation",
+        "Integrity Verification",
+        "Chain of Custody",
+        "Digital Artifact Analysis"
+      ],
+      "image": "",
+      "github": "https://github.com/rolandslt/Digital-Forensics-Investigation-Lab/tree/main",
+      "status": "in-progress"
     }
+
+    
+
   ]
 }
