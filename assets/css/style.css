@@ -711,10 +711,14 @@ footer {
 .profile-logo {
     width: 58px;
     height: 58px;
-    display: block;
+    min-width: 58px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid var(--primary-color);
+    border: 2px solid var(--primary);
     flex-shrink: 0;
 }
 
