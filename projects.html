@@ -17,7 +17,13 @@
 
     <header>
         <nav class="navbar">
-            <a href="index.html" class="logo">RL<span>.</span></a>
+            <div class="brand">
+                <a href="index.html" class="logo">RL<span>.</span></a>
+
+                <a href="index.html" class="profile-logo">
+                    <img src="assets/images/profile/logo.png" alt="Roland Lulando Logo">
+                </a>
+            </div>
 
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -69,7 +75,7 @@
     </footer>
 
    <script>
-    fetch("data/labs.json")
+    fetch("data/projects.json")
         .then(response => {
             if (!response.ok) {
                 throw new Error("Could not load projects.");
@@ -79,27 +85,27 @@
         .then(data => {
             const container = document.getElementById("project-list");
 
-            container.innerHTML = data.labs.map(lab => `
-                <article class="project-card">
-                    <p class="eyebrow">${lab.category}</p>
-                    <h3>${lab.title}</h3>
-                    <p>${lab.summary}</p>
+            container.innerHTML = data.projects.map(project => `
+    		<article class="project-card">
+        		<p class="eyebrow">${project.category}</p>
+       	 		<h3>${project.title}</h3>
+        		<p>${project.summary}</p>
 
-                    <div class="project-tech">
-                        ${lab.technologies.map(tech => `
-                            <span>${tech}</span>
-                        `).join("")}
-                    </div>
+       			<div class="project-tech">
+            			${project.technologies.map(tech => `
+                			<span>${tech}</span>
+            			`).join("")}
+        		</div>
 
-                    <div class="project-buttons">
-                        <a href="lab.html?id=${encodeURIComponent(lab.id)}"
-                           class="btn primary">
-                            View Project Details
-                        </a>
-                    </div>
-                </article>
-            `).join("");
-        })
+        		<div class="project-buttons">
+           			<a href="lab.html?id=${encodeURIComponent(project.id)}"
+               				class="btn primary">
+                			View Project Details
+            			</a>
+        		</div>
+    		</article>
+	`).join("");        
+	})
         .catch(error => {
             document.getElementById("project-list").textContent =
                 "Projects could not be loaded.";

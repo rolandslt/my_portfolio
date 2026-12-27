@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="Cybersecurity and Network Security Lab Details - Roland Lulando.">
+        content="Cybersecurity, IT Administration, and Network Security Lab and Project Details - Roland Lulando.">
 
-    <title>Lab Details | Roland Lulando</title>
+    <title>Details | Roland Lulando</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -17,10 +17,17 @@
 
     <header>
         <nav class="navbar">
-            <a href="index.html" class="logo">RL<span>.</span></a>
+            <div class="brand">
+                <a href="index.html" class="logo">RL<span>.</span></a>
+
+                <a href="index.html" class="profile-logo">
+                    <img src="assets/images/profile/logo.png" alt="Roland Lulando Logo">
+                </a>
+            </div>
 
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
+                <li><a href="labs.html">Labs</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
@@ -30,8 +37,8 @@
     <main>
         <section class="section">
             <div class="section-heading">
-                <p class="eyebrow">CYBERSECURITY LAB</p>
-                <h2 id="lab-title">Loading project...</h2>
+                <p class="eyebrow">PRACTICAL EXPERIENCE</p>
+                <h2 id="lab-title">Loading details...</h2>
                 <p id="lab-subtitle"></p>
             </div>
 
@@ -42,26 +49,32 @@
                 <h4>Overview</h4>
                 <p id="lab-overview"></p>
 
-                <h4>Key Implementations</h4>
-                <ul id="lab-implementations"></ul>
+                <div id="implementations-section">
+                    <h4>Key Implementations</h4>
+                    <ul id="lab-implementations"></ul>
+                </div>
 
-                <h4>Network Architecture</h4>
-                <ul id="lab-architecture"></ul>
+                <div id="architecture-section">
+                    <h4>Network Architecture</h4>
+                    <ul id="lab-architecture"></ul>
+                </div>
 
                 <h4>Technologies</h4>
                 <ul id="lab-technologies"></ul>
 
                 <div class="project-buttons">
                     <a id="github-link"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn primary">
-                        View GitHub Project
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn primary">
+                        View GitHub
                     </a>
 
-                    <a href="projects.html" class="btn secondary">
-                        Back to Projects
+                    <a id="back-link"
+                       href="labs.html"
+                       class="btn secondary">
+                        Back to Labs
                     </a>
                 </div>
 
@@ -75,60 +88,121 @@
 
     <script>
         const params = new URLSearchParams(window.location.search);
-        const labId = params.get("id");
+        const itemId = params.get("id");
 
-        fetch("data/labs.json")
-            .then(response => {
+        const titleElement = document.getElementById("lab-title");
+
+        function populateList(elementId, items) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = "";
+
+            if (!Array.isArray(items) || items.length === 0) {
+                return;
+            }
+
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        Promise.all([
+            fetch("data/labs.json").then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load lab data.");
+                    throw new Error("Could not load labs.");
+                }
+                return response.json();
+            }),
+
+            fetch("data/projects.json").then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load projects.");
                 }
                 return response.json();
             })
-            .then(data => {
-                const lab = data.labs.find(item => item.id === labId);
+        ])
+        .then(([labsData, projectsData]) => {
 
-                if (!lab) {
-                    document.getElementById("lab-title").textContent =
-                        "Project Not Found";
-                    return;
-                }
+            const lab = (labsData.labs || []).find(
+                item => item.id === itemId
+            );
 
-                document.title = `${lab.title} | Roland Lulando`;
-                document.getElementById("github-link").href = lab.github;
+            const project = (projectsData.projects || []).find(
+                item => item.id === itemId
+            );
 
-                if (lab.image) {
-                    document.getElementById("lab-image").innerHTML = `
-                        <img src="${lab.image}"
-                            alt="${lab.title} dashboard"
-                            class="lab-screenshot">
-                    `;
-                }
+            const item = lab || project;
 
-                document.getElementById("lab-title").textContent = lab.title;
-                document.getElementById("lab-subtitle").textContent =
-                    lab.subtitle;
+            if (!item) {
+                titleElement.textContent = "Details Not Found";
                 document.getElementById("lab-overview").textContent =
-                    lab.overview;
+                    "The requested lab or project could not be found.";
+                return;
+            }
 
-                function populateList(elementId, items) {
-                    const list = document.getElementById(elementId);
+            const isProject = Boolean(project);
 
-                    items.forEach(item => {
-                        const li = document.createElement("li");
-                        li.textContent = item;
-                        list.appendChild(li);
-                    });
-                }
+            document.title = `${item.title} | Roland Lulando`;
 
-                populateList("lab-implementations", lab.implementations);
-                populateList("lab-architecture", lab.architecture);
-                populateList("lab-technologies", lab.technologies);
-            })
-            .catch(error => {
-                document.getElementById("lab-title").textContent =
-                    "Unable to Load Project";
-                console.error(error);
-            });
+            titleElement.textContent = item.title;
+
+            document.querySelector(".eyebrow").textContent =
+                isProject ? "TECHNICAL PROJECT" : "CYBERSECURITY LAB";
+
+            document.getElementById("lab-subtitle").textContent =
+                item.subtitle || "";
+
+            document.getElementById("lab-overview").textContent =
+                item.overview || item.summary || "";
+
+            const githubLink = document.getElementById("github-link");
+
+            if (item.github) {
+                githubLink.href = item.github;
+            } else {
+                githubLink.style.display = "none";
+            }
+
+            if (item.image) {
+                document.getElementById("lab-image").innerHTML = `
+                    <img src="${item.image}"
+                         alt="${item.title}"
+                         class="lab-screenshot">
+                `;
+            }
+
+            populateList("lab-implementations", item.implementations);
+            populateList("lab-architecture", item.architecture);
+            populateList("lab-technologies", item.technologies);
+
+            if (!item.implementations ||
+                item.implementations.length === 0) {
+                document.getElementById("implementations-section").style.display =
+                    "none";
+            }
+
+            if (!item.architecture ||
+                item.architecture.length === 0) {
+                document.getElementById("architecture-section").style.display =
+                    "none";
+            }
+
+            const backLink = document.getElementById("back-link");
+
+            if (isProject) {
+                backLink.href = "projects.html";
+                backLink.textContent = "Back to Projects";
+            } else {
+                backLink.href = "labs.html";
+                backLink.textContent = "Back to Labs";
+            }
+
+        })
+        .catch(error => {
+            titleElement.textContent = "Unable to Load Details";
+            console.error(error);
+        });
     </script>
 
 </body>

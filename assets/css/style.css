@@ -700,3 +700,28 @@ footer {
     flex: 1;
     min-width: 200px;
 }
+
+/* Brand name and circular profile logo */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-logo {
+    width: 58px;
+    height: 58px;
+    display: block;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.profile-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Practical cybersecurity, Linux, Windows, and network administration labs by Roland Lulando.">
+
+    <title>Labs | Roland Lulando</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <a href="index.html" class="logo">RL<span>.</span></a>
+
+                <a href="index.html" class="profile-logo">
+                    <img src="assets/images/profile/logo.png" alt="Roland Lulando Logo">
+                </a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#expertise">Expertise</a></li>
+                <li><a href="#labs">Labs</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">PRACTICAL EXPERIENCE</p>
+
+                <h1>
+                    Labs &
+                    <span>Hands-on Learning.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A collection of practical IT, cybersecurity,
+                    Linux, Windows, and network administration
+                    labs demonstrating my technical skills,
+                    problem-solving approach, and continuous learning.
+                </p>
+            </div>
+        </section>
+
+        <section id="labs" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">TECHNICAL LABORATORIES</p>
+                <h2>Featured Labs</h2>
+            </div>
+
+            <div id="lab-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Roland Lulando. All rights reserved.</p>
+    </footer>
+
+    <script>
+        fetch("data/labs.json")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load labs.");
+                }
+                return response.json();
+            })
+            .then(data => {
+                const container = document.getElementById("lab-list");
+
+                container.innerHTML = data.labs.map(lab => `
+                    <article class="project-card">
+                        <p class="eyebrow">${lab.category}</p>
+                        <h3>${lab.title}</h3>
+                        <p>${lab.summary}</p>
+
+                        <div class="project-tech">
+                            ${lab.technologies.map(tech => `
+                                <span>${tech}</span>
+                            `).join("")}
+                        </div>
+
+                        <div class="project-buttons">
+                            <a href="lab.html?id=${encodeURIComponent(lab.id)}"
+                               class="btn primary">
+                                View Lab Details
+                            </a>
+                        </div>
+                    </article>
+                `).join("");
+            })
+            .catch(error => {
+                document.getElementById("lab-list").textContent =
+                    "Labs could not be loaded.";
+                console.error(error);
+            });
+    </script>
+
+</body>
+</html>
